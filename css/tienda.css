@@ -1,0 +1,91 @@
+:root{
+  --k-color:#d6336c;
+  --k-oscuro:#3b1f2b;
+  --k-claro:#fdeef3;
+  --k-borde:#ecd5dd;
+}
+
+.tienda-filtros{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 36px}
+.filtro{font-family:"Nunito",sans-serif;font-weight:700;border:2px solid var(--k-borde);background:#fff;color:var(--k-oscuro);
+  padding:8px 20px;border-radius:30px;cursor:pointer;transition:.2s}
+.filtro:hover{border-color:var(--k-color)}
+.filtro.is-active{background:var(--k-color);border-color:var(--k-color);color:#fff}
+
+.tienda-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
+.producto{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(59,31,43,.12);display:flex;flex-direction:column}
+.producto__foto{position:relative;height:200px;background:var(--k-claro);display:flex;align-items:center;justify-content:center}
+.producto__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.producto__emoji{font-size:4.5rem}
+.producto__info{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1;text-align:left}
+.producto__cat{font-size:1.3rem;color:var(--k-color);font-weight:700}
+.producto__info h3{margin:0;font-size:2rem;color:var(--k-oscuro)}
+.producto__info p{margin:0;font-size:1.5rem;line-height:1.5;color:#6d5560}
+.producto__pie{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+.producto__pie strong{font-size:2rem;color:var(--k-oscuro)}
+.btn-agregar{font-family:"Nunito",sans-serif;font-weight:800;background:var(--k-color);color:#fff;border:0;border-radius:30px;
+  padding:9px 20px;font-size:1.4rem;cursor:pointer;transition:.2s}
+.btn-agregar:hover{filter:brightness(.9)}
+
+.cart-fab{position:fixed;right:22px;bottom:22px;z-index:900;width:62px;height:62px;border-radius:50%;border:0;
+  background:var(--k-color);color:#fff;font-size:2.4rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.cart-fab__count{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--k-oscuro);
+  color:#fff;font:800 1.3rem/24px "Nunito",sans-serif;text-align:center;padding:0 6px}
+.cart-fab__count.is-empty{display:none}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:950}
+.cart-overlay[hidden]{display:none}
+.cart-panel{position:fixed;top:0;right:0;height:100%;width:400px;max-width:100%;background:#fff;z-index:960;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s;font-family:"Nunito",sans-serif}
+.cart-panel.is-open{transform:none}
+.cart-panel__head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--k-borde)}
+.cart-panel__head h3{margin:0;font-size:2.2rem;color:var(--k-oscuro)}
+.cart-close{background:none;border:0;font-size:3rem;line-height:1;cursor:pointer;color:var(--k-oscuro)}
+.cart-panel__items{flex:1;overflow-y:auto;padding:10px 22px}
+.cart-vacio{color:#8a6d78;font-size:1.6rem;margin-top:30px;text-align:center}
+.cart-item{display:grid;grid-template-columns:36px 1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--k-borde);font-size:1.5rem}
+.cart-item__emoji{font-size:2.6rem}
+.cart-item__txt small{display:block;color:#8a6d78;font-size:1.25rem}
+.cart-item__qty{display:flex;align-items:center;gap:8px}
+.cart-item__qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--k-borde);background:var(--k-claro);cursor:pointer;font-size:1.6rem;line-height:1}
+.cart-item__sub{font-weight:800;min-width:70px;text-align:right}
+.cart-panel__foot{padding:18px 22px;border-top:1px solid var(--k-borde)}
+.cart-total{display:flex;justify-content:space-between;font-size:2rem;margin-bottom:14px}
+.cart-clear{display:block;margin:12px auto 0;background:none;border:0;color:#8a6d78;text-decoration:underline;cursor:pointer;font-size:1.4rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal[hidden]{display:none}
+.modal__box{position:relative;background:#fff;border-radius:16px;width:100%;max-width:460px;padding:30px;font-family:"Nunito",sans-serif;color:var(--k-oscuro)}
+.modal__box .cart-close{position:absolute;top:10px;right:16px}
+.modal__box h3{margin:0 0 16px;font-size:2.4rem}
+.modal__box input,.modal__box textarea{display:block;width:100%;margin-bottom:12px;padding:12px 14px;border:1px solid var(--k-borde);border-radius:10px;
+  font:inherit;font-size:1.6rem;height:auto;color:var(--k-oscuro)}
+.modal__box input:focus,.modal__box textarea:focus{outline:2px solid var(--k-color);border-color:var(--k-color)}
+.form-error{color:#c0392b;font-size:1.4rem;min-height:1.8rem;margin:0 0 8px}
+.form-note{text-align:center;font-size:1.3rem;color:#8a6d78;margin:12px 0 0}
+.resumen{margin:10px 0;padding-left:20px;font-size:1.5rem}
+.resumen__total{font-size:1.8rem}
+#vistaOk p{font-size:1.5rem}
+
+@media (max-width:500px){
+  .cart-item{grid-template-columns:30px 1fr auto}
+  .cart-item__sub{grid-column:2 / 4;text-align:left}
+}
+
+.site-logo,.footer-site-logo{display:inline-block;text-decoration:none}
+.logo-text{font-family:"Pacifico",cursive;font-size:3.4rem;line-height:1;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.site-logo:hover .logo-text,.footer-site-logo:hover .logo-text{color:var(--k-borde)}
+
+@font-face{font-family:"Pacifico";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/pacifico/pacifico-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/nunito/nunito-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/nunito/nunito-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/nunito/nunito-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url("../fonts/nunito/nunito-latin-800-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+.header-logo .site-logo,.footer-logo .footer-site-logo{width:auto;white-space:nowrap}
+.header-logo .site-logo{margin:0}
+.logo-text{display:block;font-size:2.8rem;white-space:nowrap}
+@media (max-width:400px){.logo-text{font-size:2.5rem}}
+
+.cart-fab{display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.cart-fab > span[aria-hidden]{display:block;line-height:1;transform:translate(2px,0)}
